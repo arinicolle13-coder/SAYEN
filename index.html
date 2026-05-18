@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAYEN — Polo Slim Fit Antipilling</title>
+<meta name="description" content="Polo Slim Fit Antipilling de Algodón Pima. Fresco, duradero y elegante. S/37 — SAYEN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #111110;
+    --white: #F8F8F6;
+    --silver: #C8C8C8;
+    --silver-dim: #888888;
+    --line: rgba(200,200,200,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 0.5px solid var(--line);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(17,17,16,0.6);
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--silver);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0.5px;
+    background: var(--line);
+  }
+
+  .hero-content { display: flex; flex-direction: column; gap: 2rem; }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--silver);
+  }
+
+  .hero-tagline {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--silver);
+    line-height: 1.8;
+    max-width: 360px;
+  }
+
+  .hero-divider {
+    width: 40px;
+    height: 0.5px;
+    background: var(--silver-dim);
+  }
+
+  /* COLOR SELECTOR */
+  .color-selector { display: flex; flex-direction: column; gap: 1rem; }
+
+  .color-selector-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  .color-dots {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s;
+    border: none;
+    outline: none;
+  }
+
+  .color-dot:hover { transform: scale(1.1); }
+
+  .color-dot.active::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 0.5px solid var(--silver);
+  }
+
+  .color-dot[data-color="negro"] { background: #1a1a1a; box-shadow: 0 0 0 0.5px rgba(200,200,200,0.3); }
+  .color-dot[data-color="azul"] { background: #1d3557; }
+  .color-dot[data-color="blanco"] { background: #f0f0ee; }
+
+  .color-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--silver);
+    margin-left: 0.5rem;
+  }
+
+  /* HERO CTA */
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .price span {
+    font-size: 0.9rem;
+    color: var(--silver-dim);
+    margin-right: 0.25rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--silver);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  /* HERO IMAGE */
+  .hero-image-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-image-wrap::before {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(200,200,200,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 480px;
+    height: 580px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(10%) contrast(1.05);
+    transition: opacity 0.6s ease;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--line);
+    max-width: 80px;
+  }
+
+  /* FEATURES */
+  .features { border-bottom: 0.5px solid var(--line); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .feature-item {
+    padding: 3rem;
+    border-right: 0.5px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .feature-item:last-child { border-right: none; }
+
+  .feature-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(200,200,200,0.2);
+    line-height: 1;
+  }
+
+  .feature-line { width: 24px; height: 0.5px; background: var(--silver-dim); }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .feature-text {
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--silver);
+    max-width: 260px;
+  }
+
+  /* COLORS SECTION */
+  .colors-section { border-bottom: 0.5px solid var(--line); }
+
+  .colors-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 4rem;
+    max-width: 500px;
+  }
+
+  .colors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .color-card {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .color-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    filter: grayscale(10%);
+  }
+
+  .color-card:hover .color-card-img { transform: scale(1.04); }
+
+  .color-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17,17,16,0.8) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .color-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .color-card-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--silver);
+    text-transform: uppercase;
+  }
+
+  .color-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-bottom: 0.8rem;
+    border: 0.5px solid rgba(255,255,255,0.2);
+  }
+
+  /* CTA FINAL */
+  .cta-final {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 8rem 4rem;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .cta-title em { font-style: italic; color: var(--silver); }
+
+  .cta-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--silver);
+    line-height: 2;
+  }
+
+  .cta-price-large {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+  }
+
+  .cta-price-large sup {
+    font-size: 1.5rem;
+    vertical-align: super;
+    color: var(--silver);
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 0.5px solid var(--silver);
+    padding: 1rem 3rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .btn-outline:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--line);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+    color: var(--silver-dim);
+  }
+
+  .footer-copy {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--silver-dim);
+  }
+
+  /* DECORATIVE LINES */
+  .deco-line {
+    position: absolute;
+    background: var(--line);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; gap: 3rem; }
+    .hero-img { max-width: 100%; height: 400px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-item { border-right: none; border-bottom: 0.5px solid var(--line); }
+    .colors-grid { grid-template-columns: 1fr; }
+    .color-card { height: 300px; }
+    section { padding: 5rem 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">SAYEN</a>
+  <ul class="nav-links">
+    <li><a href="#features">Características</a></li>
+    <li><a href="#colors">Colores</a></li>
+    <li><a href="#comprar">Comprar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal">Nueva Colección — 2025</p>
+    <h1 class="hero-title reveal" style="transition-delay:0.1s">
+      Polo<br><em>Slim Fit</em>
+    </h1>
+    <div class="hero-divider reveal" style="transition-delay:0.15s"></div>
+    <p class="hero-tagline reveal" style="transition-delay:0.2s">
+      Sin bolitas. Sin desgaste. Solo permanencia.<br>
+      Tecnología antipilling que mantiene tu polo impecable lavado tras lavado.
+    </p>
+
+    <div class="color-selector reveal" style="transition-delay:0.25s">
+      <span class="color-selector-label">Selecciona color</span>
+      <div class="color-dots">
+        <button class="color-dot active" data-color="negro" id="dot-negro" title="Negro" aria-label="Negro"></button>
+        <button class="color-dot" data-color="azul" id="dot-azul" title="Azul" aria-label="Azul"></button>
+        <button class="color-dot" data-color="blanco" id="dot-blanco" title="Blanco" aria-label="Blanco"></button>
+        <span class="color-name" id="color-label">Negro</span>
+      </div>
+    </div>
+
+    <div class="hero-cta reveal" style="transition-delay:0.3s">
+      <div class="price"><span>S/</span>37</div>
+      <button class="btn-primary" id="cta-hero" onclick="addToCart()">
+        <span>Añadir al carrito</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap reveal" style="transition-delay:0.15s">
+    <img 
+      id="hero-img"
+      class="hero-img" 
+      src="C:\Users\NICOLE\.gemini\antigravity\brain\3d89bf2b-d57d-44db-91ff-64cfef54147f\polo_hero_black_1778803145906.png"
+      alt="SAYEN Polo Slim Fit Negro"
+    >
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label reveal">Fabricación</p>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <span class="feature-number">01</span>
+      <div class="feature-line"></div>
+      <h3 class="feature-title">Algodón<br>Pima Jersey</h3>
+      <p class="feature-text">Fibra larga y suave de origen peruano. Textura aterciopelada al tacto con una caída perfecta sobre el cuerpo.</p>
+    </div>
+    <div class="feature-item reveal" style="transition-delay:0.1s">
+      <span class="feature-number">02</span>
+      <div class="feature-line"></div>
+      <h3 class="feature-title">Tecnología<br>Antipilling</h3>
+      <p class="feature-text">La tela no forma bolitas por más lavados que tenga. Un acabado que dura tanto como tu estilo, sin comprometer la textura.</p>
+    </div>
+    <div class="feature-item reveal" style="transition-delay:0.2s">
+      <span class="feature-number">03</span>
+      <div class="feature-line"></div>
+      <h3 class="feature-title">Fresco y<br>Transpirable</h3>
+      <p class="feature-text">Tejido de punto que permite la circulación del aire. Ideal para todo el año, desde mañanas frescas hasta noches cálidas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="colors-section" id="colors">
+  <p class="section-label reveal">Paleta</p>
+  <h2 class="colors-intro reveal">Tres tonos.<br>Un mismo carácter.</h2>
+  <div class="colors-grid">
+    <div class="color-card reveal">
+      <img 
+        class="color-card-img"
+        src="C:\Users\NICOLE\.gemini\antigravity\brain\3d89bf2b-d57d-44db-91ff-64cfef54147f\polo_hero_black_1778803145906.png"
+        alt="Polo Negro SAYEN"
+      >
+      <div class="color-card-overlay">
+        <div class="color-swatch" style="background:#1a1a1a; box-shadow:0 0 0 0.5px rgba(255,255,255,0.2)"></div>
+        <span class="color-card-name">Negro</span>
+        <span class="color-card-sub">Clásico atemporal</span>
+      </div>
+    </div>
+    <div class="color-card reveal" style="transition-delay:0.1s">
+      <img 
+        class="color-card-img"
+        src="C:\Users\NICOLE\.gemini\antigravity\brain\3d89bf2b-d57d-44db-91ff-64cfef54147f\polo_blue_1778803165807.png"
+        alt="Polo Azul SAYEN"
+      >
+      <div class="color-card-overlay">
+        <div class="color-swatch" style="background:#1d3557"></div>
+        <span class="color-card-name">Azul</span>
+        <span class="color-card-sub">Profundidad marina</span>
+      </div>
+    </div>
+    <div class="color-card reveal" style="transition-delay:0.2s">
+      <img 
+        class="color-card-img"
+        src="C:\Users\NICOLE\.gemini\antigravity\brain\3d89bf2b-d57d-44db-91ff-64cfef54147f\polo_white_1778803260465.png"
+        alt="Polo Blanco SAYEN"
+      >
+      <div class="color-card-overlay">
+        <div class="color-swatch" style="background:#f0f0ee; border:0.5px solid rgba(255,255,255,0.3)"></div>
+        <span class="color-card-name">Blanco</span>
+        <span class="color-card-sub">Pureza esencial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="comprar">
+  <p class="cta-eyebrow reveal">Disponible ahora</p>
+  <h2 class="cta-title reveal">El polo que<br><em>no caduca.</em></h2>
+  <p class="cta-meta reveal">3 colores disponibles &nbsp;·&nbsp; Algodón Pima &nbsp;·&nbsp; Antipilling</p>
+  <div class="cta-price-large reveal"><sup>S/</sup>37</div>
+  <div class="btn-row reveal">
+    <button class="btn-primary" id="cta-final-btn" onclick="addToCart()">
+      <span>Añadir al carrito</span>
+    </button>
+    <button class="btn-outline" id="cta-info-btn">Ver tallas</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">SAYEN</span>
+  <span class="footer-copy">© 2025 SAYEN — Todos los derechos reservados</span>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" style="
+  position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(80px);
+  background:var(--white); color:var(--black);
+  padding:0.9rem 2rem; font-size:0.7rem; letter-spacing:0.15em;
+  opacity:0; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  z-index:1000; white-space:nowrap;
+" id="cart-toast">
+  ✓ &nbsp;Añadido al carrito
+</div>
+
+<script>
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  setTimeout(() => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+
+  // COLOR SELECTOR
+  const images = {
+    negro: "C:\\Users\\NICOLE\\.gemini\\antigravity\\brain\\3d89bf2b-d57d-44db-91ff-64cfef54147f\\polo_hero_black_1778803145906.png",
+    azul:  "C:\\Users\\NICOLE\\.gemini\\antigravity\\brain\\3d89bf2b-d57d-44db-91ff-64cfef54147f\\polo_blue_1778803165807.png",
+    blanco:"C:\\Users\\NICOLE\\.gemini\\antigravity\\brain\\3d89bf2b-d57d-44db-91ff-64cfef54147f\\polo_white_1778803260465.png",
+  };
+  const labels = { negro: 'Negro', azul: 'Azul', blanco: 'Blanco' };
+
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      const color = dot.dataset.color;
+      document.getElementById('color-label').textContent = labels[color];
+      const img = document.getElementById('hero-img');
+      img.style.opacity = '0';
+      setTimeout(() => {
+        img.src = images[color];
+        img.style.opacity = '1';
+      }, 300);
+    });
+  });
+
+  // CART TOAST
+  function addToCart() {
+    const toast = document.getElementById('cart-toast');
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(-50%) translateY(80px)';
+    }, 2500);
+  }
+</script>
+</body>
+</html>
